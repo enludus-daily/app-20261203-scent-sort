@@ -14,7 +14,8 @@ struct BoardTests {
     @Test func pourMovesTheWholeTopRunOntoTheSameScent() {
         var b = Board(scents: [[wood, rose, rose], [rose], []], order: [wood, rose, lemon])
         #expect(b.canPour(0, 1))
-        #expect(b.pour(0, 1) == 2)
+        let moved = b.pour(0, 1)
+        #expect(moved == 2)
         #expect(b.vials[0].map(\.scent) == [wood])
         #expect(b.vials[1].map(\.scent) == [rose, rose, rose])
     }
@@ -28,16 +29,19 @@ struct BoardTests {
 
     @Test func pourStopsWhenTheTargetIsFull() {
         var b = Board(scents: [[rose, rose, rose], [rose, rose]], order: [rose])
-        #expect(b.pour(0, 1) == 2)
+        let moved = b.pour(0, 1)
+        #expect(moved == 2)
         #expect(b.vials[0].count == 1)
         #expect(b.isPure(1))
     }
 
     @Test func mixingMakesTheLayersCloudyAndDistillClearsThem() {
         var b = Board(scents: [[wood], [rose]], order: [wood, rose, lemon])
-        #expect(b.pour(0, 1, mix: true) == 1)
+        let moved = b.pour(0, 1, mix: true)
+        #expect(moved == 1)
         #expect(b.vials[1].last?.cloudy == true)
-        #expect(b.distill(1))
+        let cleared = b.distill(1)
+        #expect(cleared)
         #expect(b.vials[1].allSatisfy { !$0.cloudy })
     }
 
@@ -45,7 +49,8 @@ struct BoardTests {
         var b = Board(scents: [[wood, wood, wood, wood], [rose, rose, rose, lemon], [lemon, lemon, lemon, lemon]], order: [wood, rose, lemon])
         #expect(b.canDrop(0))
         #expect(!b.canDrop(1))
-        #expect(b.drop(0))
+        let dropped = b.drop(0)
+        #expect(dropped)
         #expect(b.vials[0].isEmpty)
         #expect(b.flask.map(\.scent) == [wood])
         #expect(!b.canDrop(0))
@@ -67,7 +72,10 @@ struct BoardTests {
         let p = Puzzle.tutorial(scents: [wood, rose, lemon])
         #expect(p.par == 10)
         var b = p.board
-        for m in Solver.shortest(b) ?? [] { #expect(b.apply(m)) }
+        for m in Solver.shortest(b) ?? [] {
+            let ok = b.apply(m)
+            #expect(ok)
+        }
         #expect(b.finished && b.inOrder)
     }
 }
