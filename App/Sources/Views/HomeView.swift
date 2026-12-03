@@ -13,7 +13,6 @@ struct HomeView: View {
                     VStack(alignment: .leading, spacing: 18) {
                         Header()
                         GuestRow()
-                        Stats()
                         Spacer(minLength: 0)
                         Actions()
                     }
@@ -21,6 +20,8 @@ struct HomeView: View {
                     VStack(spacing: 16) {
                         TodayShelf(big: true)
                         RegularTeaser()
+                        Stats()
+                        Spacer(minLength: 0)
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -145,7 +146,7 @@ private struct TodayShelf: View {
                 .font(Theme.label(12)).foregroundStyle(Theme.inkSoft)
         }
         .padding(14)
-        .frame(maxHeight: big ? .infinity : 260)
+        .frame(maxHeight: big ? 420 : 260)
         .background(TicketBackground())
     }
 }
