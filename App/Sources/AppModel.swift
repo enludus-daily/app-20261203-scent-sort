@@ -71,6 +71,8 @@ final class AppModel {
     var still = false
     var reduceMotion = false
     var uiTest = false
+    /// シートが画面にある（閉じる動きの途中も含む）
+    var sheetOnScreen = false
 
     // MARK: 課金
     let purchases: PurchaseStore
