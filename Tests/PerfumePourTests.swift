@@ -68,9 +68,9 @@ struct BoardTests {
         #expect(b.stuck)
     }
 
-    @Test func tutorialIsSolvableInTenMoves() {
+    @Test func tutorialIsSolvableInNineMoves() {
         let p = Puzzle.tutorial(scents: [wood, rose, lemon])
-        #expect(p.par == 10)
+        #expect(p.par == 9)
         var b = p.board
         for m in Solver.shortest(b) ?? [] {
             let ok = b.apply(m)
@@ -166,7 +166,7 @@ struct ScoringTests {
 
     @Test func patienceIsAboutHalfAgainTheBest() {
         #expect(Scoring.patience(par: 10) == 16)
-        #expect(Scoring.patience(par: 20) == 31)
+        #expect(Scoring.patience(par: 20) == 32)
     }
 }
 

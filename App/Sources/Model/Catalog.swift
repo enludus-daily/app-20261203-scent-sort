@@ -226,7 +226,7 @@ enum DayPlan {
         return fams.map { f in f * 6 + Int(rng.next() % UInt64(pro ? 6 : 3)) }
     }
 
-    /// はじめてのお客（白檀 → ローズ → レモン。最短 10 手の手で作った問題）
+    /// はじめてのお客（白檀 → ローズ → レモン。最短 9 手の手で作った問題）
     static let tutorialCustomer = Customer(regular: 3, seed: 1, scents: [24, 6, 0], tutorial: true)
 
     static func puzzle(for c: Customer) -> Puzzle {

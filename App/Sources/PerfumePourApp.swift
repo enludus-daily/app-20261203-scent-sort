@@ -28,6 +28,8 @@ struct RootView: View {
                 HomeView().transition(.opacity)
             }
         }
+        // シートが出ている間は、下の画面を読み上げ・UI テストの対象から外す
+        .accessibilityHidden(model.activeSheet != nil)
         .animation(Launch.isFreshUITest ? nil : .easeOut(duration: 0.25), value: model.screen)
         .transaction { t in
             if Launch.isFreshUITest {

@@ -269,7 +269,7 @@ enum Scoring {
     static func stars(_ score: Int) -> Int { score >= 90 ? 3 : (score >= 70 ? 2 : 1) }
 
     /// お客の待てる手数
-    static func patience(par: Int) -> Int { Int((Double(par) * 1.55).rounded(.up)) }
+    static func patience(par: Int) -> Int { Int((Double(par) * 1.6).rounded(.up)) }
 }
 
 /// 決まった種から同じ並びを作る乱数（SplitMix64）
@@ -303,7 +303,9 @@ struct Puzzle: Hashable, Codable, Sendable {
             vials += [[], []]
             let order = Array(scents.shuffled(using: &rng).prefix(orderCount))
             let board = Board(scents: vials, order: order)
-            if let path = Solver.shortest(board), path.count >= 6 {
+            // 先読みが効く問題だけを出す（近い瓶から注ぐだけだと、最短より 2 割以上多くかかるか解けない）
+            if let path = Solver.shortest(board), path.count >= 6,
+               Solver.greedy(board).map({ Double($0) >= Double(path.count) * 1.2 }) ?? true {
                 return Puzzle(board: board, par: path.count)
             }
         }
@@ -311,11 +313,11 @@ struct Puzzle: Hashable, Codable, Sendable {
         return tutorial(scents: Array(scents.prefix(3)))
     }
 
-    /// はじめてのお客（手で作った 3 種の問題。最短 10 手）
+    /// はじめてのお客（手で作った 3 種の問題。最短 9 手）
     static func tutorial(scents: [Int]) -> Puzzle {
         let s = scents.count >= 3 ? scents : [0, 1, 2]
         let (a, b, c) = (s[0], s[1], s[2])  // a=ラスト(白檀など) b=ミドル c=トップ
         let board = Board(scents: [[a, a, b, c], [a, a, c, b], [b, b, c, c], [], []], order: [a, b, c])
-        return Puzzle(board: board, par: Solver.shortest(board)?.count ?? 10)
+        return Puzzle(board: board, par: Solver.shortest(board)?.count ?? 9)
     }
 }

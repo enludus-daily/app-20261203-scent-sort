@@ -151,7 +151,10 @@ final class AppModel {
     func customers(for day: String) -> [Customer] {
         var list = DayPlan.customers(seed: Days.seed(day))
         if day == today && !save.tutorialDone && (save.days[day]?.served ?? 0) == 0 {
-            list[0] = DayPlan.tutorialCustomer
+            var t = DayPlan.tutorialCustomer
+            // その日のほかのお客と同じ常連にならないように
+            t.regular = list[0].regular
+            list[0] = t
         }
         return list
     }
@@ -351,15 +354,28 @@ final class AppModel {
             wrongTick += 1
             return
         }
-        guard let move = Solver.shortest(board, limit: 150_000)?.first else {
-            banner = tr("この並びからは解けません。戻るか、やり直してください。", "No solution from here. Undo or restart.")
-            wrongTick += 1
-            return
+        guard !thinking else { return }
+        thinking = true
+        let start = board
+        // 解き手は重いことがあるので、画面の外で探す
+        Task { [weak self] in
+            let move = await Task.detached(priority: .userInitiated) { Solver.shortest(start, limit: 150_000)?.first }.value
+            guard let self else { return }
+            self.thinking = false
+            guard self.board == start, self.summary == nil else { return }
+            guard let move else {
+                self.banner = tr("この並びからは解けません。戻るか、やり直してください。", "No solution from here. Undo or restart.")
+                self.wrongTick += 1
+                return
+            }
+            if !self.uiTest { self.save.useTool(day: self.toolDay) { $0.hintsUsed += 1 } }
+            self.selected = nil
+            self.commit { $0.apply(move) }
         }
-        if !uiTest { save.useTool(day: toolDay) { $0.hintsUsed += 1 } }
-        selected = nil
-        commit { $0.apply(move) }
     }
+
+    /// ヒントを探している間
+    var thinking = false
 
     private func commit(mix: Bool = false, _ change: (inout Board) -> Void) {
         let before = board
