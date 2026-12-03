@@ -61,6 +61,7 @@ struct RootView: View {
         .sensoryFeedback(trigger: model.leaveTick) { _, _ in model.hapticsOn ? .error : nil }
         .modifier(WideOverride(on: Launch.scene == "wide" || Launch.scene == "widehome"))
         .task { await Launch.run(model) }
+        .task { if !model.still { model.warmUp() } }
         .task {
             await model.purchases.load()
             model.syncPro()

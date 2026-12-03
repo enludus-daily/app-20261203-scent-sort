@@ -185,10 +185,30 @@ final class AppModel {
         begin(.practice, customer: c)
     }
 
+    /// 作った問題（お客の種ごと）。解き手が重いので、今日のお客は先に画面の外で作っておく
+    @ObservationIgnored private var puzzleCache: [UInt64: Puzzle] = [:]
+    @ObservationIgnored private var warming = false
+
+    func warmUp() {
+        guard !warming else { return }
+        let list = customers(for: today).filter { !$0.tutorial && puzzleCache[$0.seed] == nil }
+        guard !list.isEmpty else { return }
+        warming = true
+        Task { [weak self] in
+            for c in list {
+                let p = await Task.detached(priority: .utility) { DayPlan.puzzle(for: c) }.value
+                self?.puzzleCache[c.seed] = p
+            }
+            self?.warming = false
+        }
+    }
+
     func begin(_ kind: SessionKind, customer c: Customer) {
         session = kind
         customer = c
-        puzzle = DayPlan.puzzle(for: c)
+        puzzle = puzzleCache[c.seed] ?? DayPlan.puzzle(for: c)
+        puzzleCache[c.seed] = puzzle
+        warmUp()
         board = puzzle.board
         history = []
         undosLeft = DailyTools.undos
