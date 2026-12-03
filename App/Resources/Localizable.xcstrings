@@ -221,6 +221,17 @@
         }
       }
     },
+    "「%@」%@ %d 点（%d 手）\\n%@\\n#ひかりの調香室": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"%@\" %@ %d pts (%d moves)\\n%@\\n#PerfumePour"
+          }
+        }
+      }
+    },
     "いい香り。また来ますね。": {
       "extractionState": "manual",
       "localizations": {
@@ -349,6 +360,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "That scent isn't in the order."
+          }
+        }
+      }
+    },
+    "この香水を共有": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share this perfume"
           }
         }
       }

@@ -482,9 +482,16 @@ final class AppModel {
     /// 帰ったお客を見送る（0 点で次へ）
     func letGo() {
         guard let s = summary, s.left else { return }
-        if case .daily(let day, _) = session {
+        switch session {
+        case .daily(let day, _):
             save.finishCustomer(day: day, yesterday: yesterday, score: 0, perfume: nil)
             summary?.dayDone = save.days[day]?.done ?? false
+        case .past(let day, _):
+            var rec = save.days[day] ?? DayRecord()
+            if !rec.done { rec.scores.append(0) }
+            save.days[day] = rec
+        case .practice:
+            break
         }
         next()
     }

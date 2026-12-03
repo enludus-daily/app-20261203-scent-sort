@@ -109,6 +109,10 @@ struct ResultSheet: View {
             Text(trf("続けて %d 日。明日は新しい 5 人が来ます。", "%d-day streak. Five new guests tomorrow.", s.streak))
                 .font(Theme.label(13, .semibold)).foregroundStyle(Theme.goldDeep)
         }
+        ShareLink(item: shareText(s)) {
+            Label(tr("この香水を共有", "Share this perfume"), systemImage: "square.and.arrow.up")
+                .font(Theme.label(13, .semibold)).foregroundStyle(Theme.goldDeep)
+        }
     }
 
     @ViewBuilder
@@ -120,6 +124,13 @@ struct ResultSheet: View {
             .font(Theme.serif(22)).foregroundStyle(Theme.ink).multilineTextAlignment(.center)
         Text(trf("待てるのは %d 手まで。最短は %d 手です。空き瓶を先に使うと手数が減ります。", "They wait up to %d moves; the best is %d. Using empty vials early saves moves.", Scoring.patience(par: s.par), s.par))
             .font(Theme.label(14)).foregroundStyle(Theme.inkSoft).multilineTextAlignment(.center)
+    }
+
+    /// 共有の文（香りの名前と点。ネタばれになる並びは書かない）
+    private func shareText(_ s: Summary) -> String {
+        let notes = s.order.reversed().map { Catalog.scent($0).name }.joined(separator: " / ")
+        let stars = String(repeating: "★", count: Scoring.stars(s.score)) + String(repeating: "☆", count: 3 - Scoring.stars(s.score))
+        return trf("「%@」%@ %d 点（%d 手）\n%@\n#ひかりの調香室", "\"%@\" %@ %d pts (%d moves)\n%@\n#PerfumePour", s.name, stars, s.score, s.moves, notes)
     }
 
     private func line(_ text: String, ok: Bool) -> some View {
