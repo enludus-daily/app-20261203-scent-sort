@@ -1,21 +1,21 @@
 {
   "_doc": "App Store Connect に API で入れる情報（.github/workflows/asc.yml の metadata が読む）。文字数：name・subtitle 30、keywords 100（カンマ区切り）、promotionalText 170、description 4000。カテゴリの ID は EDUCATION・PRODUCTIVITY・UTILITIES・LIFESTYLE・HEALTH_AND_FITNESS など。審査への提出と App プライバシーの申告は本人が行う。",
   "locale": "ja",
-  "name": "",
-  "subtitle": "",
-  "primaryCategory": "",
-  "secondaryCategory": "",
+  "name": "ひかりの調香室：香りを注ぎ分けて",
+  "subtitle": "注文どおりに重ねる香水パズル",
+  "primaryCategory": "GAMES",
+  "secondaryCategory": "ENTERTAINMENT",
   "supportUrl": "https://github.com/enludus-daily/app-20261203-scent-sort/issues",
   "privacyPolicyUrl": "https://github.com/enludus-daily/app-20261203-scent-sort/blob/main/PRIVACY.md",
-  "keywords": "",
-  "promotionalText": "",
-  "description": "",
-  "whatToTest": "",
+  "keywords": "香水,パズル,色水,ソート,注ぐ,瓶,調香,香り,仕分け,毎日,脳トレ,オフライン,広告なし",
+  "promotionalText": "混ざった小瓶から香りを注ぎ分けて、お客の注文どおりにラスト・ミドル・トップを重ねる。毎日 5 人の常連が来る、広告のない香水パズル。",
+  "description": "明るい調香室の白い作業台。混ざった小瓶から香りの層を注ぎ分け、お客の注文どおりに香水を仕上げるパズルです。\n\n■ 遊び方\n・瓶をタップして、別の瓶をタップすると上の層を注げます。同じ香りの上か、空き瓶にだけ注げます\n・4 層とも同じ香りになった瓶は、金のふたの香水瓶に入れられます。入れると瓶が空いて、次が楽になります\n・注文は下から ラスト → ミドル → トップ の順。順番が違うと点が 4 割下がります\n・お客の待てる手数には限りがあります。空き瓶を先に使うほど、少ない手数で仕上がります\n\n■ 毎日\n・日付で決まる今日のお客 5 人（だれでも同じ注文）\n・仕上げた香水がホームの棚に並びます。5 人そろえると続けた日数が増えます\n・常連 12 人には、来るたびに開く話があります\n・香りの図鑑 24 種。使うほど星が増えます\n\n■ 道具\n1 手戻る・やり直す・ヒント・うっかり混ぜる（濁る）・蒸留\n\n■ Pro（買い切り）\n香り 48 種、常連の話の続き、過去 30 日の注文、香水瓶の形 6 種、手数を数えない「のんびり」。\n\n広告なし。ログインなし。データは端末の中だけに保存し、集めません。",
+  "whatToTest": "1) はじめのお客（手で作った 3 種の問題）を、瓶のタップで仕上げられるか。2) 4 層そろった瓶を香水瓶に入れる流れが分かるか。3) 手数の上限で帰られたときの「もう一度／見送る」。4) 混ぜる・蒸留・ヒント・1 手戻る。5) Pro の購入と復元（サンドボックス）。6) 英語の画面。7) iPhone Duo の内側（左に作業台、右に伝票と香り）。",
   "en-US": {
-    "name": "",
-    "subtitle": "",
-    "keywords": "",
-    "promotionalText": "",
-    "description": ""
+    "name": "Perfume Pour: Layer Puzzle",
+    "subtitle": "Sort scents, layer to order",
+    "keywords": "perfume,water sort,color sort,pour,puzzle,bottle,fragrance,scent,layer,daily,brain,offline,no ads",
+    "promotionalText": "Pour scent layers apart from mixed vials, then build each guest's perfume base, heart and top. Five regulars visit every day. No ads.",
+    "description": "A bright perfume studio with a white marble bench. Pour layers of scent out of mixed glass vials and build each guest's perfume exactly as ordered.\n\nHOW TO PLAY\n- Tap a vial, then another, to pour its top layers. You can only pour onto the same scent or into an empty vial.\n- A vial with four layers of one scent can go into the gold-capped perfume bottle. That frees the vial and makes the next moves easier.\n- Orders go from the bottom: base, heart, then top. Out of order costs 40% of your score.\n- Guests only wait so many moves. Plan with the empty vials to finish in fewer moves.\n\nEVERY DAY\n- Five guests chosen by the date (everyone gets the same orders).\n- Finished perfumes line up on your shelf. Serve all five to grow your streak.\n- Twelve regulars, each with a story that unfolds as they visit.\n- A 24-scent atlas that earns stars as you use each scent.\n\nTOOLS\nUndo, restart, hints, an accidental mix (turns cloudy) and distilling.\n\nPRO (ONE-TIME PURCHASE)\n48 scents, every regular's full story, the last 30 days of orders, six bottle shapes and a relaxed mode with no move limit.\n\nNo ads. No login. Your records stay on your device and nothing is collected."
   }
 }

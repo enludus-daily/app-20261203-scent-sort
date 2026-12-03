@@ -1,41 +1,45 @@
 # App Store 提出の準備
 
-> 名前・説明・キーワードなどの正本は `docs/app-store.json`（`.github/workflows/asc.yml` の metadata が App Store Connect に API で入れる）。ここは審査の危険と、本人がすることの記録。
+> 名前・説明・キーワードなどの正本は `docs/app-store.json`（`.github/workflows/asc.yml` の metadata が App Store Connect に API で入れる）。ここは審査の危険と、本人が決めること・行うことの下書き。
 
 | 項目 | 内容 |
 |---|---|
-| Bundle ID | com.enludus.daily.___ |
-| アプリ名 | （毎日のセッションが決める。本人の許可 2026-11-04） |
+| Bundle ID | com.enludus.daily.026 |
+| アプリ名 | ひかりの調香室：香りを注ぎ分けて / Perfume Pour: Layer Puzzle |
+| カテゴリ | ゲーム（パズル）/ エンターテインメント |
 | サポート URL | https://github.com/enludus-daily/app-20261203-scent-sort/issues |
 | プライバシーポリシー URL | https://github.com/enludus-daily/app-20261203-scent-sort/blob/main/PRIVACY.md |
-| 年齢区分の答え | （暴力・ギャンブル・Web 閲覧・生成 AI などの有無。API では入れないので本人が入力） |
+| 年齢区分の答え | すべて「なし」の想定（暴力・ギャンブル・Web 閲覧・生成 AI・アルコールの表現なし。香水は香りの層を重ねる遊びで、飲む・酔う表現はない） |
 | 輸出コンプライアンス | `ITSAppUsesNonExemptEncryption = NO`（標準の暗号だけ。ビルドの答えは asc が NO で入れる） |
 
 ## 審査の危険
 
-- 4.3(b) の種類に当たらない理由：
-- 既存のアプリとの意味のある違い：
-- 長く使える価値（4.2）：
-- 他社の名前・商標・見た目を使っていないか：
-- Apple Intelligence を使う場合、使えない端末での動き：
+- 4.3(b) の種類に当たらない理由：ゲーム（注ぎ分けのパズル）。懐中電灯・効果音・壁紙・タイマー・占いなどではない。前日までのアプリ（物理の巣づくり・釣りポーカー・タワーディフェンスなど）と遊びも見た目も違う
+- 4.3（色水ソートの多さ）：注ぎ分けの仕組みは一般的なパズルの型。このアプリは「注文の順番どおりに 3 つの香りを重ねる」「純な瓶を入れると空き瓶が戻る」「お客の待てる手数」「混ぜると濁る・蒸留」が遊びの芯で、仕分けるだけの色水ソートとは目的が違う。名前・絵・香りの中身・常連の話はすべて自作
+- 既存のアプリとの意味のある違い：色水ソートの注ぎ分け × 調香の注文（トップ・ミドル・ラスト）× 濁り。仕分けではなく「注文の香水を仕上げる」パズル
+- 長く使える価値（4.2）：毎日の 5 人（だれでも同じ）、連続日数、常連 12 人の話（36 話）、香りの図鑑 24 種（Pro 48）、練習は無限
+- 他社の名前・商標・見た目を使っていないか：使っていない（香りは一般名。絵はすべて自作）
+- Apple Intelligence を使う場合、使えない端末での動き：使わない
 
 ## 収益の道筋（本人が選ぶ）
 
-- 候補：なし / 投げ銭（StoreKit 2）/ 買い切り（StoreKit 2）/ 広告（AdMob。公開後に AdMob の登録・審査・app-ads.txt・プライバシー申告の変更が要る）
-- 理由：
+- 形：買い切りの Pro ¥480（`docs/products.json`、`com.enludus.daily.026.pro`）。広告なし
+- 理由：続けて増える中身（サーバー）がないので、サブスクより買い切り。色水ソートは広告型の無料が多く、「広告なし・買い切り・きれいな見た目」を売りにする。広告の除去（数百円）と同じくらい
+- 勝算：月 300 / 1,000 / 3,000 インストール × 2% × ¥480 × 0.85 ≒ ¥2,400 / ¥8,200 / ¥24,500
 
 ## App プライバシーの答え（下書き。申告は本人。公開 API がない）
 
-- データの収集：**なし**（根拠：通信しない、解析・広告 SDK なし、保存は端末の UserDefaults だけ）
+- データの収集：**なし**（根拠：通信しない、解析・広告 SDK なし、保存は端末の UserDefaults だけ。StoreKit の購入は Apple が扱う）
 - トラッキング：なし
 - Privacy manifest：`App/Resources/PrivacyInfo.xcprivacy`（UserDefaults: CA92.1）
 
 ## スクリーンショット
 
-CI の artifact `screenshots`（iPhone Duo のシミュレータ）。足りない画面は本人と相談。
+CI の artifact `screenshots`（iPhone Duo のシミュレータ、日本語と英語）。足りない画面は本人と相談。
 
 ## 本人がすること
 
+- [ ] 枠 026 の App を App Store Connect に足す（まだ無い。足したら products → TestFlight → metadata を出す）
 - [ ] App プライバシーを申告する（API がない）
 - [ ] 年齢区分を答える
 - [ ] TestFlight で動作を確かめる（内部テストのグループ `daily-internal` に自動で配信される）
