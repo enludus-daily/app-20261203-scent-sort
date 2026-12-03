@@ -19,9 +19,8 @@ struct HomeView: View {
                     }
                     .frame(maxWidth: .infinity)
                     VStack(spacing: 16) {
-                        TodayShelf()
+                        TodayShelf(big: true)
                         RegularTeaser()
-                        Spacer(minLength: 0)
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -117,6 +116,7 @@ struct Stars: View {
 /// 今日の棚：仕上げた香水が並ぶ
 private struct TodayShelf: View {
     @Environment(AppModel.self) private var model
+    var big = false
     var body: some View {
         let perfumes = model.todayRecord.perfumes
         VStack(alignment: .leading, spacing: 8) {
@@ -127,11 +127,11 @@ private struct TodayShelf: View {
                     if i < perfumes.count {
                         let p = perfumes[i]
                         FlaskView(notes: p.order.map { Note(scent: $0, cloudy: 0) }, style: model.flaskStyle, glow: true)
-                            .frame(width: 46, height: 84)
+                            .frame(width: big ? 72 : 46, height: big ? 132 : 84)
                             .frame(maxWidth: .infinity)
                     } else {
                         FlaskView(notes: [], style: model.flaskStyle)
-                            .frame(width: 46, height: 84)
+                            .frame(width: big ? 72 : 46, height: big ? 132 : 84)
                             .opacity(0.45)
                             .frame(maxWidth: .infinity)
                     }
@@ -145,7 +145,7 @@ private struct TodayShelf: View {
                 .font(Theme.label(12)).foregroundStyle(Theme.inkSoft)
         }
         .padding(14)
-        .frame(maxHeight: 260)
+        .frame(maxHeight: big ? .infinity : 260)
         .background(TicketBackground())
     }
 }

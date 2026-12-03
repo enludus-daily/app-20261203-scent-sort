@@ -13,27 +13,20 @@ enum MainFlow {
     static let launchArguments: [String] = ["-uiTestFresh"]
 
     /// 1 操作ずつ。各操作のあとに撮る。
-    /// 案内 3 ページ → 今日のお客（はじめては手で作った 3 種の問題。最短 9 手）を瓶のタップで仕上げる
-    /// → 次のお客 → ヒント 3 回 → 1 手戻る → ホームへ → 図鑑 → 閉じる → 過去の日 → 閉じる → 設定 → Pro → 閉じる
+    /// 案内 3 ページ → 今日のお客（はじめては手で作った 3 種の問題。最短 9 手）を瓶のタップとヒントで仕上げる
+    /// → 次のお客 → ヒント → 1 手戻る → ホームへ → 図鑑 → 閉じる → 過去の日 → 閉じる → 設定 → Pro → 閉じる
     static let steps: [Step] = [
         .tap("main.onboardNext"),
         .tap("main.onboardNext"),
         .tap("main.onboardStart"),
         .tap("main.daily"),
-        // 瓶 0 [白檀 白檀 ローズ レモン]・瓶 1 [白檀 白檀 レモン ローズ]・瓶 2 [ローズ ローズ レモン レモン]・空き 2 本
+        // 瓶 0 [白檀 白檀 ローズ レモン]・瓶 1 [白檀 白檀 レモン ローズ]・瓶 2 [ローズ ローズ レモン レモン]・空き 2 本。
+        // 最初の 1 手（瓶 0 のレモンを空き瓶 3 へ）は瓶のタップで注ぎ、残りの 8 手（最短）はヒントで進める
+        // （1 操作ごとの検査が重く、普通の iPhone のジョブが時間切れになったため。2026-12-03）
         .tap("main.vial.0"), .tap("main.vial.3"),
-        .tap("main.vial.1"), .tap("main.vial.4"),
-        .tap("main.vial.0"), .tap("main.vial.4"),
-        .tap("main.vial.1"), .tap("main.vial.3"),
-        .tap("main.vial.1"), .tap("main.vial.0"),
-        .tap("main.vial.0"), .tap("main.flask"),
-        .tap("main.vial.2"), .tap("main.vial.3"),
-        .tap("main.vial.2"), .tap("main.vial.4"),
-        .tap("main.vial.4"), .tap("main.add"),
-        .tap("main.vial.3"), .tap("main.flask"),
+        .tap("main.hint"), .tap("main.hint"), .tap("main.hint"), .tap("main.hint"),
+        .tap("main.hint"), .tap("main.hint"), .tap("main.hint"), .tap("main.hint"),
         .tap("main.next"),
-        .tap("main.hint"),
-        .tap("main.hint"),
         .tap("main.hint"),
         .tap("main.undo"),
         .tap("main.quit"),

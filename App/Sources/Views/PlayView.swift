@@ -137,7 +137,7 @@ struct OrderTicket: View {
                         Text(model.regular.role).font(Theme.label(11)).foregroundStyle(Theme.inkSoft)
                     }
                 }
-                Text("「\(model.regular.ask)」")
+                Text(verbatim: Lang.isJapanese ? "「" + model.regular.ask + "」" : "“" + model.regular.ask + "”")
                     .font(Theme.serif(13)).foregroundStyle(Theme.ink)
                     .lineLimit(2).minimumScaleFactor(0.8).fixedSize(horizontal: false, vertical: true)
                 // 上から トップ・ミドル・ラスト
@@ -235,6 +235,7 @@ private struct BannerLine: View {
 /// 小瓶の並び（多いときは 2 段）。瓶は 56pt 以上の幅
 struct VialGrid: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.horizontalSizeClass) private var hSize
 
     var body: some View {
         GeometryReader { geo in
@@ -242,7 +243,7 @@ struct VialGrid: View {
             let rows = n <= 4 ? 1 : 2
             let perRow = Int((Double(n) / Double(rows)).rounded(.up))
             let gap: CGFloat = 12
-            let vw = min(84, (geo.size.width - CGFloat(perRow - 1) * gap) / CGFloat(perRow))
+            let vw = min(hSize == .regular ? 118 : 84, (geo.size.width - CGFloat(perRow - 1) * gap) / CGFloat(perRow))
             let rowH = geo.size.height / CGFloat(rows)
             let vh = min(vw * 2.9, rowH - 34)
             VStack(spacing: 0) {
@@ -252,7 +253,7 @@ struct VialGrid: View {
                             VialButton(index: i, width: vw, height: vh)
                         }
                     }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: hSize == .regular ? .center : .bottom)
                     .padding(.bottom, 12)
                 }
             }

@@ -50,7 +50,7 @@ struct ResultSheet: View {
         if let s = model.summary {
             VStack(spacing: 0) {
                 ScrollView {
-                    VStack(spacing: 18) {
+                    VStack(spacing: 14) {
                         if s.left { left(s) } else { made(s) }
                     }
                     .padding(24)
@@ -70,12 +70,11 @@ struct ResultSheet: View {
         let r = Catalog.regulars[s.regular]
         Eyebrow(text: s.dayDone ? tr("今日の 5 本がそろいました", "ALL FIVE DONE TODAY") : tr("仕上がりました", "FINISHED"))
         FlaskView(notes: s.order.map { Note(scent: $0, cloudy: 0) }, style: model.flaskStyle, glow: true)
-            .frame(width: 96, height: 160)
-            .padding(.top, 4)
+            .frame(width: 78, height: 128)
         Text(s.name).font(Theme.serif(26)).foregroundStyle(Theme.ink).multilineTextAlignment(.center)
         Stars(n: Scoring.stars(s.score), size: 20)
         HStack(alignment: .firstTextBaseline, spacing: 4) {
-            Text("\(s.score)").font(Theme.serif(44, .regular)).foregroundStyle(Theme.goldDeep).monospacedDigit()
+            Text("\(s.score)").font(Theme.serif(38, .regular)).foregroundStyle(Theme.goldDeep).monospacedDigit()
             Text(tr("点", "pts")).font(Theme.label(13)).foregroundStyle(Theme.inkSoft)
         }
         VStack(alignment: .leading, spacing: 6) {

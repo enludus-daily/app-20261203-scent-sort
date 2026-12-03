@@ -58,6 +58,7 @@ struct StudioBackground: View {
         }
         .ignoresSafeArea()
         .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 
