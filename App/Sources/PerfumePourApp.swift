@@ -28,8 +28,8 @@ struct RootView: View {
                 HomeView().transition(.opacity)
             }
         }
-        // シートが出ている間（閉じ終わるまで）は、下の画面を読み上げ・UI テストの対象から外す
-        .accessibilityHidden(model.activeSheet != nil || model.sheetOnScreen)
+        // シートが出ている間は、下の画面を読み上げ・UI テストの対象から外す
+        .accessibilityHidden(model.activeSheet != nil)
         .animation(Launch.isFreshUITest ? nil : .easeOut(duration: 0.25), value: model.screen)
         .transaction { t in
             if Launch.isFreshUITest {
@@ -44,8 +44,6 @@ struct RootView: View {
             if model.summary != nil && model.activeSheet == nil { model.resultClosed() }
         }) { sheet in
             SheetContent(sheet: sheet)
-                .onAppear { model.sheetOnScreen = true }
-                .onDisappear { model.sheetOnScreen = false }
                 .environment(model)
                 .environment(\.locale, Lang.locale)
                 .presentationCornerRadius(Theme.radiusL)
