@@ -3,15 +3,23 @@
   "products": [
     {
       "type": "NON_CONSUMABLE",
-      "productId": "com.enludus.daily.template.pro",
-      "referenceName": "Pro",
+      "productId": "com.enludus.daily.026.pro",
+      "referenceName": "Perfume Pour Pro",
       "price": 480,
       "familySharable": true,
-      "reviewNote": "Pro を買うと、すべての〇〇と詳しい振り返りが使えます。課金の画面は設定 > Pro から開けます。",
+      "reviewNote": "Pro を買うと、香り 48 種（＋24。練習と過去の日に出る）、常連 12 人の話の続き（24 話）、過去 30 日の注文、香水瓶の形 6 種、手数を数えない「のんびり」が使えます。課金の画面は ホーム > 設定 > Pro を見る、または 過去の日・図鑑の鍵の付いた所から開けます。",
       "reviewScreenshot": "docs/iap/paywall.png",
       "localizations": [
-        {"locale": "ja", "name": "Pro", "description": "すべての〇〇と詳しい振り返り"},
-        {"locale": "en-US", "name": "Pro", "description": "All 〇〇 and detailed reviews"}
+        {
+          "locale": "ja",
+          "name": "ひかりの調香室 Pro",
+          "description": "香り 48・常連の話・過去 30 日・瓶 6 種"
+        },
+        {
+          "locale": "en-US",
+          "name": "Perfume Pour Pro",
+          "description": "48 scents, stories, 30 days, 6 bottles"
+        }
       ]
     }
   ]

@@ -1,0 +1,35 @@
+{
+  "identifier": "1A5E0026",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "480",
+      "familyShareable": true,
+      "internalID": "D5F00026-0001",
+      "localizations": [
+        {
+          "description": "香り 48・常連の話・過去 30 日・瓶 6 種",
+          "displayName": "ひかりの調香室 Pro",
+          "locale": "ja"
+        },
+        {
+          "description": "48 scents, stories, 30 days, 6 bottles",
+          "displayName": "Perfume Pour Pro",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.enludus.daily.026.pro",
+      "referenceName": "Perfume Pour Pro",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_locale": "ja_JP",
+    "_storefront": "JPN"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}
